@@ -2,13 +2,17 @@
 
 All notable changes to `statamic-bard-footnotes` will be documented in this file.
 
-## Unreleased
+## 2.1.2 - 2026-11-30
 
 ### Fixes
 
 - A footnote with a URL that is not http(s) and no text is no source any more: it gets no number,
   no superscript and no list entry. Before, the number and superscript were rendered and the list
-  got an empty item. A footnote with text and such a URL stays plain text, and is now keyed by its text (it used to be keyed by the URL, so two texts with the same `doi:` URL merged and numbers could shift). The editor's `sourceKey()` (`resources/js/footnotes.js`) follows the same rule, the shared fixture `tests/fixtures/keys.json` covers it; **`dist/` has to be rebuilt before the next release**.
+  got an empty item. A footnote with text and such a URL stays plain text, and is now keyed by its text (it used to be keyed by the URL, so two texts with the same `doi:` URL merged and numbers could shift). The editor's `sourceKey()` (`resources/js/footnotes.js`) follows the same rule, the shared fixture `tests/fixtures/keys.json` covers it.
+
+### Upgrading
+
+- No migration, no new config key. The Control-Panel bundle is rebuilt in this release (`dist/build/manifest.json` now points to `assets/cp-CNz4ncPM.js`), because the editor's `sourceKey()` rule changed. Nothing else under `resources/js` changed.
 
 ## 2.1.1 - 2026-10-18
 
